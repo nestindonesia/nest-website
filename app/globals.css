@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * NEST Indonesia brand palette (DNA Book 2026). The four base colours are
+ * the brand values; the tints and shades around them are derived so pages
+ * can layer warm neutrals, greens and accents without leaving the palette.
+ */
+@theme {
+  --color-midnight: #203344;
+  --color-midnight-700: #2c4457;
+  --color-midnight-800: #1b2c3b;
+  --color-midnight-900: #16242f;
+  --color-midnight-950: #0f1a23;
+
+  --color-moss: #71836b;
+  --color-moss-50: #f1f4ef;
+  --color-moss-100: #e3e9df;
+  --color-moss-200: #c9d3c3;
+  --color-moss-300: #a8b6a1;
+  --color-moss-600: #5f7059;
+  --color-moss-700: #4f5f4a;
+  --color-moss-800: #3d4a39;
+  --color-moss-900: #2c3629;
+
+  --color-ivory: #f6f3eb;
+  --color-ivory-50: #fbfaf6;
+  --color-ivory-200: #ece6d8;
+
+  --color-terracotta: #c76d4b;
+  --color-terracotta-50: #fbf1ec;
+  --color-terracotta-100: #f5dfd4;
+  --color-terracotta-300: #e0a184;
+  --color-terracotta-600: #b05a3a;
+  --color-terracotta-700: #8f4730;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-jakarta);
+  --font-mono: ui-monospace, monospace;
+  --font-heading: var(--font-jakarta);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #203344;
+  --card: #ffffff;
+  --card-foreground: #203344;
+  --popover: #ffffff;
+  --popover-foreground: #203344;
+  --primary: #c76d4b;
+  --primary-foreground: #ffffff;
+  --secondary: #f6f3eb;
+  --secondary-foreground: #203344;
+  --muted: #f6f3eb;
+  --muted-foreground: #586672;
+  --accent: #f1f4ef;
+  --accent-foreground: #203344;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e7e2d6;
+  --input: #dbd5c7;
+  --ring: #71836b;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans scroll-smooth;
+  }
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+  ::selection {
+    background-color: var(--color-terracotta-100);
+    color: var(--color-midnight);
+  }
+}
+
+/*
+ * Liquid glass: a frosted, slightly saturated pane with a bright top edge.
+ * Only use it over photos, gradients or dark colour; over plain light
+ * backgrounds it just looks faded. The top navbar keeps its own style.
+ */
+@utility glass {
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 0.18) 0%,
+    rgb(255 255 255 / 0.07) 55%,
+    rgb(255 255 255 / 0.12) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  backdrop-filter: blur(20px) saturate(170%);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.4),
+    inset 0 -1px 0 0 rgb(255 255 255 / 0.06),
+    0 12px 32px -12px rgb(0 0 0 / 0.4);
+}
+
+/* Glass that stays readable over busy or light parts of a photo */
+@utility glass-dark {
+  background: linear-gradient(
+    135deg,
+    rgb(16 24 44 / 0.5) 0%,
+    rgb(16 24 44 / 0.32) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  box-shadow:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.3),
+    0 16px 40px -16px rgb(0 0 0 / 0.5);
+}
